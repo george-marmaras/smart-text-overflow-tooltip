@@ -1,0 +1,60 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+</head>
+
+<body>
+<style>
+    .wd20 {
+    width:20px;
+}
+.wd100 {
+    width:100px;
+}
+.iffyTip {
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+</style>
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th class="wd20">#</th>
+            <th class="wd100">Phrase</th>
+            <th>Movie</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1.</td>
+            <td>
+                <div class="iffyTip wd100">Supercalifragilisticexpialidocious</div>
+            </td>
+            <td>Mary Poppins</td>
+        </tr>
+        <tr>
+            <td>2.</td>
+            <td>This is Sparta!</td>
+            <td>300</td>
+        </tr>
+    </tbody>
+</table>
+<script src="https://code.jquery.com/jquery.min.js"></script>
+<link href="https://netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/css/bootstrap-combined.min.css" rel="stylesheet" type="text/css" />
+<script src="https://netdna.bootstrapcdn.com/twitter-bootstrap/2.3.2/js/bootstrap.min.js"></script>
+<script>
+      $(document).on('mouseenter', ".iffyTip", function () {
+     var $this = $(this);
+     if (this.offsetWidth < this.scrollWidth && !$this.attr('title')) {
+         $this.tooltip({
+             title: $this.text(),
+             placement: "bottom"
+         });
+         $this.tooltip('show');
+     }
+ });
+</script>
+</body>
+</html>
